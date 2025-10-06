@@ -5,4 +5,10 @@ function createGame() {
         board[row][col] = marker;
     }
     
+    const checkWin = (marker) => {
+        // check row
+        if (board.some([marker, marker, marker])) return true;
+
+        // check column        
+    }
 }
