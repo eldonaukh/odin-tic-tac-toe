@@ -1,34 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="stylesheet.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="stylesheet.css" />
     <title>Document</title>
-</head>
-<body>
-    <h1>Odin Tic Tac Toe</h1>
-    <input type="text" name="player-one-name" placeholder="Input Player 1's Name (O)">
-    <input type="text" name="player-two-name" placeholder="Input Player 2's Name (X)">
-    <button>Start Game</button>
-    <button>Restart Game</button>
-    <div class="board">
+  </head>
+  <body>
+    <div class="content">
+      <h1>Odin Tic Tac Toe</h1>
+      <div class="control">
+        <div class="input">
+          <input
+            type="text"
+            name="player-one-name"
+            placeholder="Input Player 1's Name (O)"
+          />
+          <input
+            type="text"
+            name="player-two-name"
+            placeholder="Input Player 2's Name (X)"
+          />
+        </div>
+        <div class="buttons">
+          <button>Start Game</button>
+          <button>Restart Game</button>
+        </div>
+      </div>
+
+      <div class="board">
         <div class="row" id="row-0">
-            <div class="col" id="col-0"></div>
-            <div class="col" id="col-1"></div>
-            <div class="col" id="col-2"></div>
+          <div class="col-0"></div>
+          <div class="col-1"></div>
+          <div class="col-2"></div>
         </div>
         <div class="row" id="row-1">
-            <div class="col" id="col-0"></div>
-            <div class="col" id="col-1"></div>
-            <div class="col" id="col-2"></div>
+          <div class="col-0"></div>
+          <div class="col-1"></div>
+          <div class="col-2"></div>
         </div>
         <div class="row" id="row-2">
-            <div class="col" id="col-0"></div>
-            <div class="col" id="col-1"></div>
-            <div class="col" id="col-2"></div>
+          <div class="col-0"></div>
+          <div class="col-1"></div>
+          <div class="col-2"></div>
         </div>
+      </div>
     </div>
+
     <script src="app.js"></script>
-</body>
+  </body>
 </html>

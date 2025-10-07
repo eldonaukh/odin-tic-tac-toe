@@ -1,0 +1,32 @@
+.content {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;    
+}
+
+.board {
+    background-color: lightgrey;
+    margin: 10px;
+    padding: 5px;
+    max-width: 600px;
+}
+
+button {
+    width: 150px;
+}
+
+.row {
+    display: flex;
+    column-gap: 5px;
+    margin: 5px;
+}
+
+.col-0, .col-1, .col-2 {
+    width: 200px;
+    height: 200px;
+    background-color: grey;
+    border: 1px black solid;
+}
