@@ -57,4 +57,11 @@ function createGame() {
     }
     return false;
   };
+
+  const checkDraw = () => {
+    if (!hasWinner && turnCounter === 9) {
+      return true;
+    }
+    return false;
+  };
 }
