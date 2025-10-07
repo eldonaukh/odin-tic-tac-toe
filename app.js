@@ -10,11 +10,11 @@ function createGame() {
 
   let lastTurn = "";
   let turnCounter = 0;
-  let hasWinner = false;  
+  let hasWinner = false;
 
   const getBoard = () => {
     return board;
-  }
+  };
 
   const thisTurnMarker = () => {
     if (lastTurn === markerTwo || lastTurn === "") {
@@ -27,6 +27,7 @@ function createGame() {
   const placeMarker = (marker, row, col) => {
     if (board[row][col] === "") {
       board[row][col] = marker;
+      lastTurn = marker;
       turnCounter++;
     }
   };
@@ -65,12 +66,43 @@ function createGame() {
     return false;
   };
 
+  const updateHasWinner = (checkWinResult) => {
+    hasWinner = checkWinResult;
+  };
+
   const checkDraw = () => {
     if (!hasWinner && turnCounter === 9) {
       return true;
     }
     return false;
   };
-  
-  return {getBoard, thisTurnMarker, placeMarker, checkWin, checkDraw}
+
+  const runConsole = () => {
+    while (!hasWinner) {
+      console.log(getBoard());
+      const marker = thisTurnMarker();
+      const position = prompt(
+        `Choose position (row, column) ofr maker '${marker}'`
+      )
+        .trim()
+        .split(",");
+      const row = Number(position[0]);
+      const col = Number(position[1]);
+      placeMarker(marker, row, col);
+      console.log("Before update: " + hasWinner);
+      console.log(`Marker ${marker} win? ${checkWin(marker)}`);
+      updateHasWinner(checkWin(marker));
+      console.log("After update: " + hasWinner);
+      if (checkDraw()) break;
+    }
+  };
+
+  return {
+    getBoard,
+    thisTurnMarker,
+    placeMarker,
+    checkWin,
+    checkDraw,
+    runConsole,
+  };
 }
