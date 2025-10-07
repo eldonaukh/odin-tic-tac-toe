@@ -6,7 +6,16 @@ function createGame() {
   ];
 
   let lastTurn = "";
+  let turnCounter = 0;
   let hasWinner = false;
+
+  const thisTurnMarker = (markerOne, markerTwo) => {
+    if (lastTurn === markerTwo || lastTurn === "") {
+      return markerOne;
+    }
+
+    return markerTwo;
+  };
 
   const placeMarker = (marker, row, col) => {
     if (board[row][col] === "") {
