@@ -20,6 +20,7 @@ function createGame() {
   const placeMarker = (marker, row, col) => {
     if (board[row][col] === "") {
       board[row][col] = marker;
+      turnCounter++;
     }
   };
 
