@@ -1,14 +1,47 @@
 function createGame() {
-    const board = [["","",""],["","",""],["","",""]]
+  const board = [
+    ["", "", ""],
+    ["", "", ""],
+    ["", "", ""],
+  ];
 
-    const placeMarker = (marker, row, col) => {
-        board[row][col] = marker;
+  const placeMarker = (marker, row, col) => {
+    if (board[row][col] === "") {
+      board[row][col] = marker;
     }
-    
-    const checkWin = (marker) => {
-        // check row
-        if (board.some([marker, marker, marker])) return true;
+  };
 
-        // check column        
+  const checkWin = (marker) => {
+    // check diagonal
+    // 0,0 1,1 2,2
+    // 0,2 1,1 2,0
+    if (
+      (board[0][0] === marker &&
+        board[1][1] === marker &&
+        board[2][2] === marker) ||
+      (board[0][2] === marker &&
+        board[1][1] === marker &&
+        board[2][0] === marker)
+    )
+      return true;
+
+    for (let num = 0; num <= 2; num++) {
+      // check column
+      if (
+        board[0][num] === marker &&
+        board[1][num] === marker &&
+        board[2][num] === marker
+      )
+        return true;
+
+      // check row
+      if (
+        board[num][0] === marker &&
+        board[num][1] === marker &&
+        board[num][2] === marker
+      )
+        return true;
     }
+    return false;
+  };
 }
