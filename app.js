@@ -5,11 +5,18 @@ function createGame() {
     ["", "", ""],
   ];
 
+  const markerOne = "O";
+  const markerTwo = "X";
+
   let lastTurn = "";
   let turnCounter = 0;
-  let hasWinner = false;
+  let hasWinner = false;  
 
-  const thisTurnMarker = (markerOne, markerTwo) => {
+  const getBoard = () => {
+    return board;
+  }
+
+  const thisTurnMarker = () => {
     if (lastTurn === markerTwo || lastTurn === "") {
       return markerOne;
     }
@@ -64,4 +71,6 @@ function createGame() {
     }
     return false;
   };
+  
+  return {getBoard, thisTurnMarker, placeMarker, checkWin, checkDraw}
 }
