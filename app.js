@@ -1,5 +1,5 @@
-function createGame() {
-  const board = [
+const createGame = () => {
+  let board = [
     ["", "", ""],
     ["", "", ""],
     ["", "", ""],
@@ -105,4 +105,12 @@ function createGame() {
     checkDraw,
     runConsole,
   };
+}
+
+const renderDOM = (game) => {
+  const inputPlayerOne = document.querySelector("#player-one-name")
+  const inputPlayerTwo = document.querySelector("#player-one-name")
+  const startBtn = document.querySelector("#start-game")
+  const restartBtn = document.querySelector("#restart-game")
+  const board = document.querySelector(".board")
 }
