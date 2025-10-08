@@ -16,6 +16,14 @@ const createGame = () => {
     return board;
   };
 
+  const resetBoard = () => {
+    board = [
+      ["", "", ""],
+      ["", "", ""],
+      ["", "", ""],
+    ];
+  };
+
   const thisTurnMarker = () => {
     if (lastTurn === markerTwo || lastTurn === "") {
       return markerOne;
@@ -105,12 +113,12 @@ const createGame = () => {
     checkDraw,
     runConsole,
   };
-}
+};
 
 const renderDOM = (game) => {
-  const inputPlayerOne = document.querySelector("#player-one-name")
-  const inputPlayerTwo = document.querySelector("#player-one-name")
-  const startBtn = document.querySelector("#start-game")
-  const restartBtn = document.querySelector("#restart-game")
-  const board = document.querySelector(".board")
-}
+  const inputPlayerOne = document.querySelector("#player-one-name");
+  const inputPlayerTwo = document.querySelector("#player-one-name");
+  const startBtn = document.querySelector("#start-game");
+  const restartBtn = document.querySelector("#restart-game");
+  const board = document.querySelector(".board");
+};
