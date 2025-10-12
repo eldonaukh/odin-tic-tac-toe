@@ -16,12 +16,15 @@ const createGame = () => {
     return board;
   };
 
-  const resetBoard = () => {
+  const resetGame = () => {
     board = [
       ["", "", ""],
       ["", "", ""],
       ["", "", ""],
     ];
+    lastTurn = "";
+    turnCounter = 0;
+    hasWinner = false;
   };
 
   const thisTurnMarker = () => {
@@ -107,6 +110,7 @@ const createGame = () => {
 
   return {
     getBoard,
+    resetGame,
     thisTurnMarker,
     placeMarker,
     checkWin,
@@ -115,10 +119,70 @@ const createGame = () => {
   };
 };
 
-const renderDOM = (game) => {
+const render = (game) => {
   const inputPlayerOne = document.querySelector("#player-one-name");
-  const inputPlayerTwo = document.querySelector("#player-one-name");
+  const inputPlayerTwo = document.querySelector("#player-two-name");
   const startBtn = document.querySelector("#start-game");
   const restartBtn = document.querySelector("#restart-game");
   const board = document.querySelector(".board");
+  let playerOne = "";
+  let playerTwo = "";
+  let gameOn = false;
+  console.log(board);
+
+  const gameOnRender = (gameOn) => {
+    const rows = document.querySelectorAll(".row");
+    if (gameOn) {
+      startBtn.disabled = true;
+      restartBtn.disabled = false;
+      inputPlayerOne.disabled = true;
+      inputPlayerTwo.disabled = true;
+
+      for (const row of rows) {
+        for (const child of row.childNodes) {
+          if (child.tagName === "DIV") {
+            child.style.backgroundColor = "white";
+          }
+        }
+      }
+    } else {
+      startBtn.disabled = false;
+      restartBtn.disabled = true;
+      inputPlayerOne.disabled = false;
+      inputPlayerTwo.disabled = false;
+      for (const row of rows) {
+        for (const child of row.childNodes) {
+          if (child.tagName === "DIV") {
+            child.style.backgroundColor = "grey";
+          }
+        }
+      }
+    }
+  };
+
+  const boardRender = () => {
+    
+  }
+
+  startBtn.addEventListener("click", () => {
+    playerOne = inputPlayerOne.value;
+    playerTwo = inputPlayerTwo.value;
+    gameOn = true;
+    gameOnRender(gameOn);
+  });
+
+  restartBtn.addEventListener("click", () => {
+    gameOn = false;
+    gameOnRender(gameOn);
+    game.resetGame();
+  });
+
+  board.addEventListener("click", (e) => {
+    if (gameOn) {
+      col = parseInt(e.target.className.split("-")[1]);
+      row = parseInt(e.target.parentNode.id.split("-")[1]);
+    }
+  });
 };
+
+render(createGame());
