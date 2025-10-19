@@ -77,8 +77,12 @@ const createGame = () => {
     return false;
   };
 
-  const updateHasWinner = (checkWinResult) => {
-    hasWinner = checkWinResult;
+  const getHasWinner = () => {
+    return hasWinner;
+  };
+
+  const updateHasWinner = (value) => {
+    hasWinner = value;
   };
 
   const checkDraw = () => {
@@ -115,6 +119,8 @@ const createGame = () => {
     placeMarker,
     checkWin,
     checkDraw,
+    updateHasWinner,
+    getHasWinner,
     runConsole,
   };
 };
@@ -128,7 +134,7 @@ const render = (game) => {
   let playerOne = "";
   let playerTwo = "";
   let gameOn = false;
-  console.log(board);
+  let gameResult = "";
 
   const gameOnRender = (gameOn) => {
     const rows = document.querySelectorAll(".row");
@@ -154,15 +160,41 @@ const render = (game) => {
         for (const child of row.childNodes) {
           if (child.tagName === "DIV") {
             child.style.backgroundColor = "grey";
+            child.textContent = "";
           }
         }
       }
     }
   };
 
-  const boardRender = () => {
-    
-  }
+  const boardRender = (row, col) => {
+    const gridMarker = game.getBoard()[row][col];
+    const gridDiv = `#row-${row} .col-${col}`;
+    const grid = document.querySelector(gridDiv);
+    grid.textContent = gridMarker;
+    console.log(`placed marker at ${gridDiv}`);
+  };
+
+  const gameResultRender = (result) => {
+    const resultNode = document.querySelector(".result");
+    resultNode.textContent = result;
+  };
+
+  const getPlayerNameByMarker = (marker) => {
+    if (marker === "O") return playerOne;
+    return playerTwo;
+  };
+
+  const gameResultUpdate = (marker, hasWinner) => {
+    if (hasWinner) {
+      const winner = getPlayerNameByMarker(marker);
+      return `Player ${winner} won!`;
+    }
+    let gameDraw = game.checkDraw();
+    if (gameDraw) return `Game draw!`;
+
+    return "";
+  };
 
   startBtn.addEventListener("click", () => {
     playerOne = inputPlayerOne.value;
@@ -174,13 +206,26 @@ const render = (game) => {
   restartBtn.addEventListener("click", () => {
     gameOn = false;
     gameOnRender(gameOn);
+    gameResultRender("");
     game.resetGame();
   });
 
   board.addEventListener("click", (e) => {
-    if (gameOn) {
-      col = parseInt(e.target.className.split("-")[1]);
-      row = parseInt(e.target.parentNode.id.split("-")[1]);
+    console.log("gameOn: " + gameOn);
+    console.log("hasWinner: " + game.getHasWinner());
+    if (gameOn && !game.getHasWinner()) {
+      let col = parseInt(e.target.className.split("-")[1]);
+      let row = parseInt(e.target.parentNode.id.split("-")[1]);
+      let marker = game.thisTurnMarker();
+      game.placeMarker(marker, row, col);
+      boardRender(row, col);
+
+      game.updateHasWinner(game.checkWin(marker));
+      gameResult = gameResultUpdate(marker, game.checkWin(marker));
+      console.log(gameResult);
+      if (gameResult !== "") {
+        gameResultRender(gameResult);
+      }
     }
   });
 };
